@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rota Fixa — Oficina de Bicicletas</title>
+<style>
+  :root{
+    --steel:#1D2226;
+    --steel-2:#282E33;
+    --steel-3:#3A424A;
+    --orange:#E8622C;
+    --orange-deep:#C24E1F;
+    --fog:#EAEAE6;
+    --fog-soft:#B8BCC0;
+    --line:#454D54;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--steel); color:var(--fog); font-family:'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; line-height:1.55;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 36px;}
+  .mono{font-family:'Courier New', monospace;}
+
+  nav{position:sticky; top:0; z-index:50; background:var(--steel); border-bottom:3px solid var(--orange);}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:20px 36px;}
+  .brand{font-size:22px; font-weight:900; letter-spacing:0.5px; text-transform:uppercase;}
+  .brand span{color:var(--orange);}
+  .nav-links{display:flex; gap:0;}
+  .nav-links a{
+    font-size:12.5px; letter-spacing:1px; text-transform:uppercase; padding:0 20px; font-weight:700;
+    border-left:1px solid var(--line); color:var(--fog-soft);
+  }
+  .nav-links a:hover{color:var(--orange);}
+  .menu-toggle{display:none; background:none; border:none; font-size:22px; color:var(--fog); cursor:pointer;}
+
+  /* HERO — exploded diagram feel */
+  .hero{border-bottom:1px solid var(--line);}
+  .hero-inner{padding:70px 0 0;}
+  .eyebrow{font-size:12.5px; letter-spacing:2px; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:20px;}
+  h1{font-size:56px; font-weight:900; line-height:1.05; letter-spacing:-1px; max-width:760px; margin-bottom:26px; text-transform:uppercase;}
+  h1 span{color:var(--orange);}
+  .hero p{max-width:460px; color:var(--fog-soft); font-size:16px; margin-bottom:34px;}
+  .btn{font-size:12.5px; letter-spacing:1px; text-transform:uppercase; font-weight:700; padding:16px 30px; display:inline-block; transition:all .2s ease;}
+  .btn-solid{background:var(--orange); color:var(--steel);}
+  .btn-solid:hover{background:var(--orange-deep); color:var(--fog);}
+  .btn-line{border:2px solid var(--fog); color:var(--fog); margin-left:14px;}
+  .btn-line:hover{background:var(--fog); color:var(--steel);}
+
+  .hero-photo{margin-top:50px; aspect-ratio:21/8; overflow:hidden;}
+  .hero-photo img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(15%) contrast(1.05);}
+  .tread{
+    height:14px;
+    background:repeating-linear-gradient(115deg, var(--orange) 0 8px, var(--steel-2) 8px 20px);
+  }
+
+  section{padding:80px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:50px; gap:24px; flex-wrap:wrap;}
+  .section-head .tag{font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:12px;}
+  h2{font-size:32px; font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; max-width:520px;}
+  .section-head p{max-width:320px; color:var(--fog-soft); font-size:14px;}
+
+  /* SERVIÇOS — parts list */
+  .services{border-top:2px solid var(--fog);}
+  .svc-row{display:grid; grid-template-columns:90px 1fr 140px 110px; gap:20px; align-items:center; padding:22px 0; border-bottom:1px solid var(--line);}
+  .svc-code{font-family:'Courier New',monospace; font-size:13px; color:var(--orange); font-weight:700;}
+  .svc-row h3{font-size:18px; text-transform:uppercase; font-weight:700;}
+  .svc-row .desc{font-size:13px; color:var(--fog-soft); grid-column:2; margin-top:4px;}
+  .svc-time{font-size:13px; color:var(--fog-soft); font-family:'Courier New',monospace;}
+  .svc-price{font-family:'Courier New',monospace; font-size:15px; text-align:right; font-weight:700; color:var(--orange);}
+
+  /* BICICLETAS */
+  .bikes{background:var(--steel-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .bike-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
+  .bike-card{background:var(--steel-2); padding:0;}
+  .bike-photo{aspect-ratio:4/3; overflow:hidden; position:relative;}
+  .bike-photo img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(20%) contrast(1.05);}
+  .bike-tag{position:absolute; top:14px; left:14px; background:var(--orange); color:var(--steel); font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:6px 12px;}
+  .bike-info{padding:24px 26px 28px;}
+  .bike-info h3{font-size:19px; font-weight:900; text-transform:uppercase; margin-bottom:8px;}
+  .bike-info p{font-size:13px; color:var(--fog-soft); margin-bottom:14px;}
+  .bike-price{font-family:'Courier New',monospace; font-size:17px; font-weight:700;}
+
+  /* BAND */
+  .band{padding:100px 0; text-align:left;}
+  .band .wrap{display:grid; grid-template-columns:1fr 1.2fr; gap:50px; align-items:center;}
+  .band .tag{color:var(--orange); font-weight:700;}
+  .band blockquote{font-size:28px; font-weight:900; line-height:1.35; text-transform:uppercase; letter-spacing:-0.5px;}
+  .band cite{display:block; margin-top:20px; font-size:13px; color:var(--fog-soft); text-transform:none; font-weight:400;}
+
+  /* CONTATO */
+  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .contact-info div{padding:16px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+  .contact-info span{display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--fog-soft); margin-bottom:5px; font-weight:700;}
+
+  footer{border-top:3px solid var(--orange); padding:32px 0;}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--fog-soft); font-family:'Courier New',monospace;}
+
+  @media(max-width:900px){
+    .nav-links{display:none;} .menu-toggle{display:block;}
+    h1{font-size:36px;}
+    .svc-row{grid-template-columns:60px 1fr; row-gap:6px;}
+    .svc-time,.svc-price{grid-column:2; text-align:left;}
+    .bike-grid{grid-template-columns:1fr;}
+    .band .wrap{grid-template-columns:1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand">Rota <span>Fixa</span></div>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#bicicletas">Bicicletas</a>
+      <a href="#contato">Oficina</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Oficina & loja de bicicletas</div>
+    <h1>Sua bike de volta<br>rodando <span>redondo</span> outra vez.</h1>
+    <p>Manutenção, montagem sob medida e venda de bikes revisadas — tudo feito no balcão, na sua frente, sem enrolação.</p>
+    <a href="#servicos" class="btn btn-solid">Ver tabela de serviços</a>
+    <a href="#contato" class="btn btn-line">Agendar revisão</a>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Mecânico consertando bicicleta na oficina">
+  </div>
+  <div class="tread"></div>
+</header>
+
+<section id="servicos" class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="tag">Tabela de preços</div>
+      <h2>O que fazemos no balcão</h2>
+    </div>
+    <p>Peças não inclusas — orçamos antes de trocar qualquer componente.</p>
+  </div>
+  <div class="services">
+    <div class="svc-row">
+      <div class="svc-code">01</div>
+      <div><h3>Revisão completa</h3><div class="desc">Freios, marchas, lubrificação e calibragem geral.</div></div>
+      <div class="svc-time">~2h</div>
+      <div class="svc-price">R$ 90</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-code">02</div>
+      <div><h3>Troca de câmara</h3><div class="desc">Câmara nova, calibragem e checagem do aro.</div></div>
+      <div class="svc-time">~20min</div>
+      <div class="svc-price">R$ 25</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-code">03</div>
+      <div><h3>Regulagem de marchas</h3><div class="desc">Ajuste fino de câmbio dianteiro e traseiro.</div></div>
+      <div class="svc-time">~40min</div>
+      <div class="svc-price">R$ 45</div>
+    </div>
+    <div class="svc-row">
+      <div class="svc-code">04</div>
+      <div><h3>Montagem completa</h3><div class="desc">Bike zero ou quadro avulso, montada do zero.</div></div>
+      <div class="svc-time">~4h</div>
+      <div class="svc-price">R$ 180</div>
+    </div>
+  </div>
+</section>
+
+<section id="bicicletas" class="bikes">
+  <div class="wrap" style="padding:90px 0 0;">
+    <div class="section-head">
+      <div>
+        <div class="tag">Estoque revisado</div>
+        <h2>Bikes prontas pra rodar</h2>
+      </div>
+      <p>Toda bike usada passa por revisão completa antes de ir pra venda.</p>
+    </div>
+  </div>
+  <div class="bike-grid">
+    <div class="bike-card">
+      <div class="bike-photo">
+        <span class="bike-tag">Urbana</span>
+        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta urbana encostada em parede">
+      </div>
+      <div class="bike-info">
+        <h3>Speed Aro 700</h3>
+        <p>Quadro de alumínio, 21 marchas, revisada em janeiro.</p>
+        <div class="bike-price">R$ 1.450</div>
+      </div>
+    </div>
+    <div class="bike-card">
+      <div class="bike-photo">
+        <span class="bike-tag">MTB</span>
+        <img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Mountain bike em trilha">
+      </div>
+      <div class="bike-info">
+        <h3>MTB Aro 29</h3>
+        <p>Suspensão dianteira, freio a disco, pronta pra trilha.</p>
+        <div class="bike-price">R$ 2.100</div>
+      </div>
+    </div>
+    <div class="bike-card">
+      <div class="bike-photo">
+        <span class="bike-tag">Fixa</span>
+        <img src="https://images.unsplash.com/photo-1502744688674-c619d1586c9e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta fixa estilo urbano">
+      </div>
+      <div class="bike-info">
+        <h3>Single Speed</h3>
+        <p>Quadro de aço, roda livre/fixa reversível, visual minimalista.</p>
+        <div class="bike-price">R$ 980</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div><div class="tag">Nosso jeito</div></div>
+    <div>
+      <blockquote>"BIKE BOA NÃO É A MAIS CARA. É A QUE FOI MONTADA CERTO, PRA VOCÊ."</blockquote>
+      <cite>— Fábio Nunes, mecânico-chefe, 19 anos de oficina</cite>
+    </div>
+  </div>
+</div>
+
+<section id="contato" class="wrap">
+  <div class="contact-inner">
+    <div>
+      <div class="section-head" style="display:block;">
+        <div class="tag">Traga sua bike</div>
+        <h2>Sem hora marcada pra orçamento</h2>
+      </div>
+      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+    </div>
+    <div class="contact-info">
+      <div><span>Endereço</span>Av. das Oficinas, 210 — Manaus, AM</div>
+      <div><span>Horário</span>Segunda a sábado, 8h às 18h</div>
+      <div><span>Telefone</span>(92) 99777-4433</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 ROTA FIXA — OFICINA DE BICICLETAS</div>
+    <div>MECÂNICA NA HORA, SEM ENROLAÇÃO</div>
+  </div>
+</footer>
+
+</body>
+</html>
