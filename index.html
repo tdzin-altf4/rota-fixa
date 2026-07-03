@@ -97,7 +97,14 @@
   .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--fog-soft); font-family:'Courier New',monospace;}
 
   @media(max-width:900px){
-    .nav-links{display:none;} .menu-toggle{display:block;}
+    .nav-links{
+      display:none; position:fixed; top:64px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:20px;
+      background:var(--steel); border-bottom:1px solid var(--line); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{border-left:none;}
+    .menu-toggle{display:block;}
     h1{font-size:36px;}
     .svc-row{grid-template-columns:60px 1fr; row-gap:6px;}
     .svc-time,.svc-price{grid-column:2; text-align:left;}
@@ -112,12 +119,12 @@
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
     <div class="brand">Rota <span>Fixa</span></div>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#servicos">Serviços</a>
       <a href="#bicicletas">Bicicletas</a>
       <a href="#contato">Oficina</a>
     </div>
-    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
 </nav>
 
@@ -251,6 +258,15 @@
     <div>MECÂNICA NA HORA, SEM ENROLAÇÃO</div>
   </div>
 </footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
 
 </body>
 </html>
