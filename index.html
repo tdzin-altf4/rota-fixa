@@ -35,8 +35,31 @@
   .menu-toggle{display:none; background:none; border:none; font-size:22px; color:var(--fog); cursor:pointer;}
 
   /* HERO — exploded diagram feel */
-  .hero{border-bottom:1px solid var(--line);}
-  .hero-inner{padding:70px 0 0;}
+  .hero{border-bottom:1px solid var(--line); position:relative; overflow:hidden;}
+  .hero-inner{padding:70px 0 0; position:relative; z-index:1;}
+
+  /* Roda de bicicleta girando conforme a rolagem */
+  .bike-wheel{
+    position:absolute; top:30px; right:5%; width:150px; height:150px; opacity:0.85; z-index:0;
+    will-change:transform;
+  }
+  .bike-wheel svg{width:100%; height:100%;}
+
+  /* Reveal suave ao rolar (sem blur) */
+  .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .bike-wheel{ transform:none !important; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
+
+  @media(max-width:900px){
+    .bike-wheel{ width:100px; height:100px; top:16px; right:4%; }
+  }
   .eyebrow{font-size:12.5px; letter-spacing:2px; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:20px;}
   h1{font-size:56px; font-weight:900; line-height:1.05; letter-spacing:-1px; max-width:760px; margin-bottom:26px; text-transform:uppercase;}
   h1 span{color:var(--orange);}
@@ -129,6 +152,22 @@
 </nav>
 
 <header class="hero">
+  <div class="bike-wheel" id="bikeWheel">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="var(--orange)" stroke-width="4"/>
+      <circle cx="50" cy="50" r="6" fill="var(--orange)"/>
+      <g stroke="var(--fog-soft)" stroke-width="2">
+        <line x1="50" y1="50" x2="50" y2="8"/>
+        <line x1="50" y1="50" x2="50" y2="92"/>
+        <line x1="50" y1="50" x2="8" y2="50"/>
+        <line x1="50" y1="50" x2="92" y2="50"/>
+        <line x1="50" y1="50" x2="20" y2="20"/>
+        <line x1="50" y1="50" x2="80" y2="80"/>
+        <line x1="50" y1="50" x2="20" y2="80"/>
+        <line x1="50" y1="50" x2="80" y2="20"/>
+      </g>
+    </svg>
+  </div>
   <div class="wrap hero-inner">
     <div class="eyebrow">Oficina & loja de bicicletas</div>
     <h1>Sua bike de volta<br>rodando <span>redondo</span> outra vez.</h1>
@@ -143,7 +182,7 @@
 </header>
 
 <section id="servicos" class="wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div>
       <div class="tag">Tabela de preços</div>
       <h2>O que fazemos no balcão</h2>
@@ -151,25 +190,25 @@
     <p>Peças não inclusas — orçamos antes de trocar qualquer componente.</p>
   </div>
   <div class="services">
-    <div class="svc-row">
+    <div class="svc-row reveal">
       <div class="svc-code">01</div>
       <div><h3>Revisão completa</h3><div class="desc">Freios, marchas, lubrificação e calibragem geral.</div></div>
       <div class="svc-time">~2h</div>
       <div class="svc-price">R$ 90</div>
     </div>
-    <div class="svc-row">
+    <div class="svc-row reveal" style="transition-delay:.06s">
       <div class="svc-code">02</div>
       <div><h3>Troca de câmara</h3><div class="desc">Câmara nova, calibragem e checagem do aro.</div></div>
       <div class="svc-time">~20min</div>
       <div class="svc-price">R$ 25</div>
     </div>
-    <div class="svc-row">
+    <div class="svc-row reveal" style="transition-delay:.12s">
       <div class="svc-code">03</div>
       <div><h3>Regulagem de marchas</h3><div class="desc">Ajuste fino de câmbio dianteiro e traseiro.</div></div>
       <div class="svc-time">~40min</div>
       <div class="svc-price">R$ 45</div>
     </div>
-    <div class="svc-row">
+    <div class="svc-row reveal" style="transition-delay:.18s">
       <div class="svc-code">04</div>
       <div><h3>Montagem completa</h3><div class="desc">Bike zero ou quadro avulso, montada do zero.</div></div>
       <div class="svc-time">~4h</div>
@@ -189,7 +228,7 @@
     </div>
   </div>
   <div class="bike-grid">
-    <div class="bike-card">
+    <div class="bike-card reveal">
       <div class="bike-photo">
         <span class="bike-tag">Urbana</span>
         <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta urbana encostada em parede">
@@ -200,7 +239,7 @@
         <div class="bike-price">R$ 1.450</div>
       </div>
     </div>
-    <div class="bike-card">
+    <div class="bike-card reveal" style="transition-delay:.1s">
       <div class="bike-photo">
         <span class="bike-tag">MTB</span>
         <img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Mountain bike em trilha">
@@ -211,7 +250,7 @@
         <div class="bike-price">R$ 2.100</div>
       </div>
     </div>
-    <div class="bike-card">
+    <div class="bike-card reveal" style="transition-delay:.2s">
       <div class="bike-photo">
         <span class="bike-tag">Fixa</span>
         <img src="https://images.unsplash.com/photo-1502744688674-c619d1586c9e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta fixa estilo urbano">
@@ -229,7 +268,7 @@
   <div class="wrap">
     <div><div class="tag">Nosso jeito</div></div>
     <div>
-      <blockquote>"BIKE BOA NÃO É A MAIS CARA. É A QUE FOI MONTADA CERTO, PRA VOCÊ."</blockquote>
+      <blockquote class="reveal">"BIKE BOA NÃO É A MAIS CARA. É A QUE FOI MONTADA CERTO, PRA VOCÊ."</blockquote>
       <cite>— Fábio Nunes, mecânico-chefe, 19 anos de oficina</cite>
     </div>
   </div>
@@ -266,6 +305,36 @@
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => navLinks.classList.remove('open'));
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    // Roda de bicicleta gira conforme a rolagem
+    const bikeWheel = document.getElementById('bikeWheel');
+    function onScroll() {
+      if (bikeWheel) {
+        bikeWheel.style.transform = `rotate(${window.scrollY * 0.5}deg)`;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Elementos aparecem suavemente ao entrar na tela
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
 </script>
 
 </body>
