@@ -4,6 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rota Fixa — Oficina de Bicicletas</title>
+<meta name="description" content="Rota Fixa — oficina e loja de bicicletas: manutenção, montagem sob medida e venda de bikes revisadas.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/rota-fixa/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231D2226'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23E8622C' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23E8622C'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Rota Fixa — Oficina de Bicicletas">
+<meta property="og:description" content="Manutenção, montagem sob medida e venda de bikes revisadas, tudo feito no balcão.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/rota-fixa/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1571068316344-75bc76f77890?fm=jpg&q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rota Fixa — Oficina de Bicicletas">
+<meta name="twitter:description" content="Manutenção, montagem sob medida e venda de bikes revisadas, tudo feito no balcão.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1571068316344-75bc76f77890?fm=jpg&q=80&w=1200&auto=format&fit=crop">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Rota Fixa",
+  "description": "Oficina e loja de bicicletas — manutenção, montagem e venda de bikes revisadas.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. das Oficinas, 210 — Manaus, AM"
+  },
+  "telephone": "+5592997774433",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  }
+}
+</script>
 <style>
   :root{
     --steel:#1D2226;
@@ -19,6 +52,9 @@
   html{scroll-behavior:smooth;}
   body{background:var(--steel); color:var(--fog); font-family:'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; line-height:1.55;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--orange); outline-offset:3px; border-radius:2px;}
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--orange); color:var(--steel); padding:12px 20px; z-index:100; font-size:13px; font-weight:700;}
+  .skip-link:focus{left:16px; top:16px;}
   .wrap{max-width:1140px; margin:0 auto; padding:0 36px;}
   .mono{font-family:'Courier New', monospace;}
 
@@ -53,8 +89,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
     .bike-wheel{ transform:none !important; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .bike-photo img{ transition:none; }
+    .bike-card:hover .bike-photo img{ transform:none; }
   }
 
   @media(max-width:900px){
@@ -97,7 +136,8 @@
   .bike-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
   .bike-card{background:var(--steel-2); padding:0;}
   .bike-photo{aspect-ratio:4/3; overflow:hidden; position:relative;}
-  .bike-photo img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(20%) contrast(1.05);}
+  .bike-photo img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(20%) contrast(1.05); transition:transform .3s ease;}
+  .bike-card:hover .bike-photo img{transform:scale(1.03);}
   .bike-tag{position:absolute; top:14px; left:14px; background:var(--orange); color:var(--steel); font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:6px 12px;}
   .bike-info{padding:24px 26px 28px;}
   .bike-info h3{font-size:19px; font-weight:900; text-transform:uppercase; margin-bottom:8px;}
@@ -135,9 +175,17 @@
     .band .wrap{grid-template-columns:1fr;}
     .contact-inner{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:28px;}
+    h2{font-size:24px;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -147,11 +195,11 @@
       <a href="#bicicletas">Bicicletas</a>
       <a href="#contato">Oficina</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="conteudo">
   <div class="bike-wheel" id="bikeWheel">
     <svg viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="44" fill="none" stroke="var(--orange)" stroke-width="4"/>
@@ -176,7 +224,7 @@
     <a href="#contato" class="btn btn-line">Agendar revisão</a>
   </div>
   <div class="hero-photo">
-    <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Mecânico consertando bicicleta na oficina">
+    <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Mecânico consertando bicicleta na oficina" width="1400" height="533" fetchpriority="high">
   </div>
   <div class="tread"></div>
 </header>
@@ -231,7 +279,7 @@
     <div class="bike-card reveal">
       <div class="bike-photo">
         <span class="bike-tag">Urbana</span>
-        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta urbana encostada em parede">
+        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta urbana encostada em parede" width="700" height="525" loading="lazy">
       </div>
       <div class="bike-info">
         <h3>Speed Aro 700</h3>
@@ -242,7 +290,7 @@
     <div class="bike-card reveal" style="transition-delay:.1s">
       <div class="bike-photo">
         <span class="bike-tag">MTB</span>
-        <img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Mountain bike em trilha">
+        <img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Mountain bike em trilha" width="700" height="525" loading="lazy">
       </div>
       <div class="bike-info">
         <h3>MTB Aro 29</h3>
@@ -253,7 +301,7 @@
     <div class="bike-card reveal" style="transition-delay:.2s">
       <div class="bike-photo">
         <span class="bike-tag">Fixa</span>
-        <img src="https://images.unsplash.com/photo-1502744688674-c619d1586c9e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta fixa estilo urbano">
+        <img src="https://images.unsplash.com/photo-1502744688674-c619d1586c9e?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Bicicleta fixa estilo urbano" width="700" height="525" loading="lazy">
       </div>
       <div class="bike-info">
         <h3>Single Speed</h3>
@@ -281,12 +329,12 @@
         <div class="tag">Traga sua bike</div>
         <h2>Sem hora marcada pra orçamento</h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5592997774433" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div class="contact-info">
       <div><span>Endereço</span>Av. das Oficinas, 210 — Manaus, AM</div>
       <div><span>Horário</span>Segunda a sábado, 8h às 18h</div>
-      <div><span>Telefone</span>(92) 99777-4433</div>
+      <div><span>Telefone</span><a href="tel:+5592997774433">(92) 99777-4433</a></div>
     </div>
   </div>
 </section>
@@ -301,9 +349,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
